@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pick5 Probability</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input[type="number"] { width: 50px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Pick5 Probability Calculator</h1>
+  <p>Select 5 numbers between 1 and 70:</p>
+  <div id="inputs">
+    <input type="number" min="1" max="70">
+    <input type="number" min="1" max="70">
+    <input type="number" min="1" max="70">
+    <input type="number" min="1" max="70">
+    <input type="number" min="1" max="70">
+  </div>
+  <button onclick="calculate()">Calculate Probability</button>
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      const totalCombos = combination(70, 5);
+      const probability = 1 / totalCombos;
+      document.getElementById("result").innerText =
+        `Total combinations: ${totalCombos.toLocaleString()}
+         \nProbability of guessing all 5: ${probability.toExponential(10)}`;
+    }
+
+    function combination(n, k) {
+      return factorial(n) / (factorial(k) * factorial(n - k));
+    }
+
+    function factorial(n) {
+      return n <= 1 ? 1 : n * factorial(n - 1);
+    }
+  </script>
+</body>
+</html>
